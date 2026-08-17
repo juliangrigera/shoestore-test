@@ -1,0 +1,45 @@
+<%- include('partials/header') %>
+
+<section class="hero">
+  <div class="hero-text">
+    <h1>Beautiful &amp; durable</h1>
+    <p>Classically simple and elegantly hard-wearing leather shoes and boots, hand-made to last.</p>
+    <a href="/products" class="btn btn-primary">Ver colección</a>
+  </div>
+  <div class="hero-image" aria-hidden="true">
+    <svg class="hero-logo"><use xlink:href="#logo-mark" href="#logo-mark"></use></svg>
+  </div>
+</section>
+
+<section class="product-row">
+  <div class="section-heading">
+    <h2>Featured Products</h2>
+  </div>
+  <div class="product-grid">
+    <% featured.forEach(function(p) { %>
+      <%- include('partials/product-card', { p: p }) %>
+    <% }) %>
+  </div>
+</section>
+
+<section class="product-row">
+  <div class="section-heading">
+    <h2>Discounts</h2>
+  </div>
+  <div class="product-grid">
+    <% discounted.forEach(function(p) { %>
+      <%- include('partials/product-card', { p: p }) %>
+    <% }) %>
+  </div>
+</section>
+
+<section class="newsletter">
+  <h3>Sign Up for Our Newsletter</h3>
+  <p>Get the exclusive offers directly into your inbox.</p>
+  <form class="inline-form">
+    <input type="email" placeholder="Type your email address" />
+    <button type="submit" class="btn btn-primary">→</button>
+  </form>
+</section>
+
+<%- include('partials/footer') %>

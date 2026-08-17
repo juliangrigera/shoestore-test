@@ -1,0 +1,52 @@
+<%- include('partials/header') %>
+
+<h1 class="page-title">Shopping Cart</h1>
+
+<% if (lines.length === 0) { %>
+  <p>Tu carrito está vacío. <a href="/products">Ver colección →</a></p>
+<% } else { %>
+  <table class="cart-table">
+    <thead>
+      <tr>
+        <th></th>
+        <th>Producto</th>
+        <th>Cantidad</th>
+        <th>Precio unitario</th>
+        <th>Subtotal</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% lines.forEach(function(line) { %>
+        <tr>
+          <td>
+            <span class="cart-thumb">
+              <svg class="shoe-icon shoe-icon-sm" style="color: <%= line.product.color %>"><use xlink:href="#shoe-<%= line.product.silhouette %>" href="#shoe-<%= line.product.silhouette %>"></use></svg>
+            </span>
+          </td>
+          <td><%= line.product.name %></td>
+          <td>x <%= line.quantity %></td>
+          <td>$<%= line.unitPrice.toFixed(2) %></td>
+          <td>$<%= line.subtotal.toFixed(2) %></td>
+          <td>
+            <!-- A propósito (preservado del original): esto saca TODA la
+                 línea. No hay forma de bajar de N a N-1 unidades. -->
+            <form action="/cart/remove" method="post" class="inline-form">
+              <input type="hidden" name="productId" value="<%= line.product.id %>" />
+              <button type="submit" class="link-button">Remove from cart</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+
+  <div class="cart-total">
+    <span>Total</span>
+    <strong>$<%= total.toFixed(2) %></strong>
+  </div>
+
+  <a href="/checkout" class="btn btn-primary">Proceed to Checkout →</a>
+<% } %>
+
+<%- include('partials/footer') %>

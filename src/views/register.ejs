@@ -1,0 +1,37 @@
+<%- include('partials/header') %>
+
+<h1 class="page-title">Create an account</h1>
+
+<form action="/register" method="post" class="form-stack">
+  <label class="field-label">
+    Email
+    <input type="email" name="email" value="<%= values.email || '' %>" />
+    <% if (errors.email) { %><span class="field-error"><%= errors.email %></span><% } %>
+  </label>
+
+  <label class="field-label">
+    Password
+    <input type="password" name="password" />
+    <% if (errors.password) { %><span class="field-error"><%= errors.password %></span><% } %>
+  </label>
+
+  <label class="field-label">
+    Repeat password
+    <input type="password" name="repeatPassword" />
+    <% if (errors.repeatPassword) { %><span class="field-error"><%= errors.repeatPassword %></span><% } %>
+  </label>
+
+  <label class="field-label">
+    Name <span class="hint">(opcional)</span>
+    <input type="text" name="name" value="<%= values.name || '' %>" />
+  </label>
+
+  <label class="field-label">
+    Phone <span class="hint">(opcional)</span>
+    <input type="text" name="phone" value="<%= values.phone || '' %>" />
+  </label>
+
+  <button type="submit" class="btn btn-dark">Register</button>
+</form>
+
+<%- include('partials/footer') %>

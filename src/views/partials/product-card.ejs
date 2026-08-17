@@ -1,0 +1,16 @@
+<article class="product-card">
+  <a href="/products/<%= p.id %>" class="product-card-image">
+    <svg class="shoe-icon" style="color: <%= p.color %>"><use xlink:href="#shoe-<%= p.silhouette %>" href="#shoe-<%= p.silhouette %>"></use></svg>
+    <% if (p.discountPrice) { %><span class="badge-discount">50% OFF</span><% } %>
+  </a>
+  <h3><a href="/products/<%= p.id %>"><%= p.name %></a></h3>
+  <div class="price-row">
+    <% if (p.discountPrice) { %>
+      <span class="price-strike">$<%= p.price.toFixed(2) %></span>
+      <span class="price-now">$<%= p.discountPrice.toFixed(2) %></span>
+    <% } else { %>
+      <span class="price-now">$<%= p.price.toFixed(2) %></span>
+    <% } %>
+  </div>
+  <a href="/products/<%= p.id %>" class="btn btn-dark btn-block">Buy Now</a>
+</article>

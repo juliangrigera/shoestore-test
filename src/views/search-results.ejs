@@ -1,0 +1,15 @@
+<%- include('partials/header') %>
+
+<h1 class="page-title">Resultados para "<%= query %>"</h1>
+
+<% if (results.length === 0) { %>
+  <p>No encontramos productos que coincidan con tu búsqueda.</p>
+<% } else { %>
+  <div class="product-grid">
+    <% results.forEach(function(p) { %>
+      <%- include('partials/product-card', { p: p }) %>
+    <% }) %>
+  </div>
+<% } %>
+
+<%- include('partials/footer') %>

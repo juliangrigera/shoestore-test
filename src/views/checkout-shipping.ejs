@@ -1,0 +1,33 @@
+<%- include('partials/header') %>
+
+<div class="checkout-steps">
+  <span class="step active">1. Shipping</span>
+  <span class="step">2. Payment</span>
+  <span class="step">3. Confirmation</span>
+</div>
+
+<h1 class="page-title">Shipping Address</h1>
+
+<form action="/checkout/shipping" method="post" class="form-stack">
+  <label class="field-label">
+    Street Address
+    <input type="text" name="street" placeholder="123 Elm St" value="<%= shipping.street || '' %>" />
+    <% if (errors.street) { %><span class="field-error"><%= errors.street %></span><% } %>
+  </label>
+
+  <label class="field-label">
+    City
+    <input type="text" name="city" placeholder="City name" value="<%= shipping.city || '' %>" />
+    <% if (errors.city) { %><span class="field-error"><%= errors.city %></span><% } %>
+  </label>
+
+  <label class="field-label">
+    Country
+    <input type="text" name="country" placeholder="Country name" value="<%= shipping.country || '' %>" />
+    <% if (errors.country) { %><span class="field-error"><%= errors.country %></span><% } %>
+  </label>
+
+  <button type="submit" class="btn btn-dark">NEXT STEP →</button>
+</form>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,53 @@
+<%- include('partials/header') %>
+
+<div class="checkout-steps">
+  <span class="step done">1. Shipping</span>
+  <span class="step active">2. Payment</span>
+  <span class="step">3. Confirmation</span>
+</div>
+
+<h1 class="page-title">Payment</h1>
+
+<form action="/checkout/payment" method="post" class="form-stack">
+  <label class="field-label">
+    Card Holder Full Name
+    <input type="text" name="cardHolder" placeholder="Jane Doe" value="<%= payment.cardHolder || '' %>" />
+    <% if (errors.cardHolder) { %><span class="field-error"><%= errors.cardHolder %></span><% } %>
+  </label>
+
+  <label class="field-label">
+    Credit Card Number
+    <input type="text" name="cardNumber" placeholder="1234 5678 9012 3456" value="<%= payment.cardNumber || '' %>" />
+    <% if (errors.cardNumber) { %><span class="field-error"><%= errors.cardNumber %></span><% } %>
+  </label>
+
+  <div class="field-row">
+    <label class="field-label field-narrow">
+      CVV
+      <input type="text" name="cvv" placeholder="XXX" value="<%= payment.cvv || '' %>" />
+      <% if (errors.cvv) { %><span class="field-error"><%= errors.cvv %></span><% } %>
+    </label>
+
+    <label class="field-label field-narrow">
+      Month
+      <select name="month">
+        <% months.forEach(function(m) { %>
+          <option value="<%= m %>" <%= String(payment.month) === String(m) ? 'selected' : '' %>><%= m %></option>
+        <% }) %>
+      </select>
+    </label>
+
+    <label class="field-label field-narrow">
+      Year
+      <select name="year">
+        <% years.forEach(function(y) { %>
+          <option value="<%= y %>" <%= String(payment.year) === String(y) ? 'selected' : '' %>><%= y %></option>
+        <% }) %>
+      </select>
+    </label>
+  </div>
+
+  <button type="submit" class="btn btn-dark">MAKE PAYMENT →</button>
+</form>
+
+<%- include('partials/footer') %>

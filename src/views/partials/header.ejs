@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title><%= typeof title !== 'undefined' ? title + ' · Gaia Shoes' : 'Gaia Shoes' %></title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <%- include('svg-sprite') %>
+
+  <div class="top-header">
+    <div class="container top-header-inner">
+      <% if (customer) { %>
+        <div class="customer-info">
+          <span class="customer-email"><%= customer.email %></span>
+          <form action="/logout" method="post" class="inline-form">
+            <button type="submit" class="btn btn-ghost">Logout</button>
+          </form>
+        </div>
+      <% } else { %>
+        <!--
+          Fricción a propósito (preservada del sitio original): el form de
+          login vive en la MISMA lista de navegación que el link SignUp,
+          inmediatamente antes. Ambos controles compiten visualmente y es
+          fácil, sobre todo la primera vez, terminar escribiendo el email en
+          el campo de LOGIN cuando la intención era registrarse.
+        -->
+        <ul class="header-nav-list">
+          <li>
+            <form action="/login" method="post" class="inline-form login-form">
+              <input type="email" name="email" placeholder="email" />
+              <input type="password" name="password" placeholder="password" />
+              <button type="submit" class="btn btn-ghost">Login</button>
+            </form>
+          </li>
+          <li><a href="/register" class="btn btn-signup">SignUp</a></li>
+        </ul>
+      <% } %>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a href="/" class="logo">
+        <svg class="logo-icon"><use xlink:href="#logo-mark" href="#logo-mark"></use></svg>
+        <span class="logo-text">
+          <span class="logo-mark">GAIA</span>
+          <span class="logo-tagline">The finest leather, honest craftsmanship</span>
+        </span>
+      </a>
+
+      <form action="/search" method="get" class="search-form">
+        <input type="search" name="q" placeholder="Buscar productos…" value="<%= typeof query !== 'undefined' ? query : '' %>" />
+      </form>
+
+      <ul class="header-right-nav">
+        <li><a href="/cart">Shopping Cart (<%= cartCount %> productos)</a></li>
+        <li><a href="/checkout">Checkout</a></li>
+      </ul>
+    </div>
+
+    <nav class="top-nav">
+      <div class="container">
+        <a href="/" class="<%= currentPath === '/' ? 'active' : '' %>">Home</a>
+        <a href="/products" class="<%= currentPath.startsWith('/products') ? 'active' : '' %>">Collections</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container main-content">

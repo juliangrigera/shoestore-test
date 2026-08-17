@@ -1,0 +1,20 @@
+<%- include('partials/header') %>
+
+<div class="checkout-steps">
+  <span class="step done">1. Shipping</span>
+  <span class="step done">2. Payment</span>
+  <span class="step active">3. Confirmation</span>
+</div>
+
+<!--
+  A propósito, igual que el original: no se muestra número de orden, ni
+  resumen de lo comprado, ni próximos pasos. Es un hallazgo válido para
+  heurística 1 / 10 (visibilidad del estado del sistema / ayuda y
+  documentación). `order` ya tiene todos los datos (order.id, order.lines,
+  order.total, order.shipping) por si en algún momento Julián prefiere
+  mostrarlos en esta página — el snippet para hacerlo está en
+  docs/mostrar-resumen-de-orden.md, listo para pegar acá.
+-->
+<h1 class="page-title">Order Successful</h1>
+
+<%- include('partials/footer') %>

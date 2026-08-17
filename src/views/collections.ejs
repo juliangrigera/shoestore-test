@@ -1,0 +1,17 @@
+<%- include('partials/header') %>
+
+<h1 class="page-title">Collections</h1>
+
+<div class="category-filters">
+  <a href="/products" class="<%= !category ? 'active' : '' %>">Todo</a>
+  <a href="/products?category=men" class="<%= category === 'men' ? 'active' : '' %>">Men</a>
+  <a href="/products?category=women" class="<%= category === 'women' ? 'active' : '' %>">Women</a>
+</div>
+
+<div class="product-grid">
+  <% products.forEach(function(p) { %>
+    <%- include('partials/product-card', { p: p }) %>
+  <% }) %>
+</div>
+
+<%- include('partials/footer') %>
